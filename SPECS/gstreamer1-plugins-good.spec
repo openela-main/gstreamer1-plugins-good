@@ -35,7 +35,7 @@
 
 Name:           gstreamer1-plugins-good
 Version:        1.26.7
-Release:        10%{?dist}.1
+Release:        10%{?dist}.3
 Summary:        GStreamer plugins with good code and licensing
 
 License:        CC0-1.0 AND GPL-2.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND xlock AND MIT AND BSD-3-Clause AND CC-BY-3.0 
@@ -74,6 +74,10 @@ Patch:		gstreamer1-plugins-good-1.26.7-CVE-2026-18298.patch
 Patch:		gstreamer1-plugins-good-1.26.7-CVE-2026-18299.patch
 # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13002
 Patch:		gstreamer1-plugins-good-1.26.7-CVE-2026-121629.patch
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13441
+Patch:		gstreamer1-plugins-good-1.26.7-CVE-2026-135216.patch
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13428
+Patch:		gstreamer1-plugins-good-1.26.7-CVE-2026-135214.patch
 
 BuildRequires:  meson >= 0.48.0
 BuildRequires:  gcc
@@ -394,6 +398,14 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -fv {} ';'
 
 
 %changelog
+* Fri Dec 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-10.3
+- CVE-2026-135214 gstreamer1-plugins-good: gstreamer1-plugins-good: out-of-bounds read and write in the RTP JPEG 2000 depayloader
+  Resolves: RHEL-313492
+
+* Fri Dec 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-10.2
+- CVE-2026-135216 gstreamer1-plugins-good: gstreamer1-plugins-good: denial of service and out-of-bounds reads in the MPA-ROBUST RTP depayloader
+  Resolves: RHEL-313440
+
 * Mon Nov 09 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.26.7-10.1
 - CVE-2026-121629 gstreamer1-plugins-good: gst-plugins-good: Local file disclosure via unvalidated file:// URIs in adaptivedemux2 manifest handling
   Resolves: RHEL-300664
