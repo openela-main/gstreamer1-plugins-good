@@ -28,7 +28,7 @@
 
 Name:           gstreamer1-plugins-good
 Version:        1.22.12
-Release:        14%{?dist}
+Release:        14%{?dist}.2
 Summary:        GStreamer plugins with good code and licensing
 
 License:        CC0-1.0 AND GPL-2.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND xlock AND MIT AND BSD-3-Clause AND CC-BY-3.0 
@@ -98,6 +98,12 @@ Patch0035:	gstreamer1-plugins-good-1.22.12-CVE-2026-18298.patch
 # https://issues.redhat.com/browse/RHEL-246616
 # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/12042
 Patch0036:	gstreamer1-plugins-good-1.22.12-CVE-2026-18299.patch
+# https://issues.redhat.com/browse/RHEL-313493
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13428
+Patch0037:	gstreamer1-plugins-good-1.22.12-CVE-2026-135214.patch
+# https://issues.redhat.com/browse/RHEL-313430
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13426
+Patch0038:	gstreamer1-plugins-good-1.22.12-CVE-2026-135216.patch
 
 BuildRequires:  meson >= 0.48.0
 BuildRequires:  gcc
@@ -293,6 +299,8 @@ to be installed.
 %patch -P 0034 -p3
 %patch -P 0035 -p3
 %patch -P 0036 -p3
+%patch -P 0037 -p3
+%patch -P 0038 -p3
 
 %build
 %meson \
@@ -443,6 +451,13 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -fv {} ';'
 
 
 %changelog
+* Fri Dec 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.22.12-14.2
+- Fix denial of service and out-of-bounds reads in MPA-ROBUST RTP
+  depayloader (CVE-2026-135216)
+
+* Fri Dec 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.22.12-14.1
+- CVE-2026-135214 gstreamer1-plugins-good: gstreamer1-plugins-good: out-of-bounds read and write in the RTP JPEG 2000 depayloader
+
 * Tue Aug 25 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.22.12-14
 - Fix use-after-free in rtpsbcdepay (CVE-2026-18299)
 
