@@ -15,7 +15,7 @@
 
 Name:           gstreamer1-plugins-good
 Version:        1.16.1
-Release:        7%{?gitcommit:.git%{shortcommit}}%{?dist}.8
+Release:        9%{?gitcommit:.git%{shortcommit}}%{?dist}
 Summary:        GStreamer plugins with good code and licensing
 
 License:        LGPLv2+
@@ -62,6 +62,12 @@ Patch15:        gstreamer1-plugins-good-1.16.1-CVE-2026-18299.patch
 # https://issues.redhat.com/browse/RHEL-246561
 # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/cf4f7cbc081cde7769862b424c105f10c083171b
 Patch16:        gstreamer1-plugins-good-1.16.1-CVE-2026-18298.patch
+# https://issues.redhat.com/browse/RHEL-313482
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13428
+Patch17:        gstreamer1-plugins-good-1.16.1-CVE-2026-135214.patch
+# https://issues.redhat.com/browse/RHEL-313429
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13426
+Patch18:        gstreamer1-plugins-good-1.16.1-CVE-2026-135216.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -212,6 +218,8 @@ to be installed.
 %patch14 -p1
 %patch15 -p1
 %patch16 -p1
+%patch17 -p1
+%patch18 -p1
 
 %build
 %configure --disable-silent-rules --disable-fatal-warnings \
@@ -396,6 +404,15 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 
 
 %changelog
+* Fri Dec 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.16.1-9
+- Fix CVE-2026-135216: denial of service and out-of-bounds reads in the
+  MPA-ROBUST RTP depayloader
+  Resolves: RHEL-313429
+
+* Fri Dec 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.16.1-8
+- CVE-2026-135214 gstreamer1-plugins-good: gstreamer1-plugins-good: out-of-bounds read and write in the RTP JPEG 2000 depayloader
+  Resolves: RHEL-313482
+
 * Mon Aug 24 2026 Tomas Pelka <tpelka@redhat.com> - 1.16.1-7.8
 - avidemux: add GLib < 2.68 compatibility shim for g_memdup2, used by
   the CVE-2026-73433 fix; without it the avi plugin fails to load on
